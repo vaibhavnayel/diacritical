@@ -1,6 +1,7 @@
 """Diacritical now lives inside ChitrapurGPT at https://chitrapurgpt.onrender.com/diacritical.
 
 This service only forwards the old address there, keeping the path and query string.
+It is being retired: Render will suspend it around 27 Jan 2027, after which the old address stops working.
 Run with: gunicorn redirect:app  (REDIRECT_BASE overrides the target).
 """
 import os
@@ -19,5 +20,6 @@ def forward(path):
     url = f"{TARGET}/{path}"
     if request.query_string:
         url += "?" + request.query_string.decode("latin-1")
-    # 302/307 (temporary) rather than 301 so browsers don't cache it forever if the target ever moves.
-    return redirect(url, code=302 if request.method in ("GET", "HEAD") else 307)
+    # Permanent (301/308) since 27 Dec 2026: the ChitrapurGPT address is Diacritical's permanent home, so
+    # browsers and search engines should learn it. This forwarder is due to be switched off around 27 Jan 2027.
+    return redirect(url, code=301 if request.method in ("GET", "HEAD") else 308)
